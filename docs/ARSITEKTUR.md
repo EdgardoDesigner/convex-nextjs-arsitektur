@@ -72,6 +72,7 @@ Inti yang harus diingat:
 ├── convex/                       # BACKEND — Convex functions
 │   ├── schema.ts                 # Definisi tabel & tipe kolom
 │   ├── myFunctions.ts            # query, mutation, action
+│   ├── myFunctions.test.ts       # test otomatis (convex-test, tanpa akun)
 │   ├── seed.ts                   # Pengisi data contoh (untuk DB online)
 │   ├── tsconfig.json             # TypeScript khusus kode backend
 │   └── _generated/               # ⚠️ OTOMATIS — jangan diedit manual
@@ -88,6 +89,7 @@ Inti yang harus diingat:
 │
 ├── public/                       # Gambar & aset statis
 ├── next.config.ts                # Konfigurasi Next.js
+├── vitest.config.mts             # Konfigurasi test (environment edge-runtime)
 ├── package.json                  # Daftar dependency & script npm
 ├── tsconfig.json                 # Konfigurasi TypeScript frontend
 ├── .env.example                  # Contoh env (deploy key produksi)

@@ -34,7 +34,31 @@ import Image from "next/image";
  */
 export const dynamic = "force-dynamic";
 
+/**
+ * URL deployment Convex. Kalau belum ada (misalnya build di CI tanpa login),
+ * halaman ini menampilkan petunjuk setup, bukan error 500.
+ */
+const convexUrl = process.env.NEXT_PUBLIC_CONVEX_URL;
+
 export default async function ServerPage() {
+  if (!convexUrl) {
+    return (
+      <main className="p-8">
+        <div className="mx-auto flex max-w-xl flex-col gap-4 rounded-xl border border-amber-300 bg-amber-50 p-6 text-amber-950">
+          <h1 className="text-xl font-bold">
+            Halaman server butuh koneksi Convex
+          </h1>
+          <p className="text-sm">
+            Jalankan <code>npm run dev</code> terlebih dahulu agar{" "}
+            <code>NEXT_PUBLIC_CONVEX_URL</code> terisi di{" "}
+            <code>.env.local</code>. Panduan lengkap ada di{" "}
+            <code>docs/DATABASE-ONLINE.md</code>.
+          </p>
+        </div>
+      </main>
+    );
+  }
+
   /**
    * `preloadQuery` menjalankan `listNumbers` di server.
    * Argumennya sama persis dengan `useQuery` di client.

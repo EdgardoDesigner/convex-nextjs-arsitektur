@@ -130,6 +130,42 @@ Tidak ada route API, tidak ada polling, tidak ada kode WebSocket manual.
 | `npm run db:seed` | Isi data contoh |
 | `npm run db:export` | Backup database ke ZIP |
 | `npm run db:prod:deploy` | Deploy ke production (hati-hati!) |
+| `npm test` | Jalankan test mode watch |
+| `npm run test:once` | Jalankan semua test sekali (cocok untuk CI) |
+
+---
+
+## 🧪 Testing tanpa akun Convex
+
+Backend diuji memakai **`convex-test`**, yaitu backend tiruan (mock) yang
+menjalankan function asli kita di memori. Jadi kamu **tidak perlu login**
+atau deployment online untuk menjalankan test.
+
+```bash
+npm run test:once
+```
+
+Hasil yang diharapkan:
+
+```
+Test Files  1 passed (1)
+     Tests  8 passed (8)
+```
+
+Yang diuji:
+
+- `listNumbers` saat database kosong,
+- `listNumbers` mengembalikan semua angka dan menghormati `count`,
+- `addNumber` menyimpan data,
+- validasi schema menolak nilai yang bukan angka,
+- `seed.run` mengisi 5 angka dan idempoten,
+- action bisa memanggil query & mutation.
+
+File test: `convex/myFunctions.test.ts`.
+
+> Catatan: test ini menguji **logika backend**. Untuk menguji koneksi ke
+> database online sungguhan, jalankan `npm run dev` lalu buka aplikasi di
+> browser (butuh login Convex).
 
 ---
 
